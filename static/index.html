@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeHarvest - Property Search</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">🏠 HomeHarvest</h1>
+            <p class="tagline">Discover Your Next Property</p>
+        </header>
+
+        <main>
+            <div class="search-card">
+                <h2>Search Properties</h2>
+                <form id="searchForm">
+                    <div class="form-group">
+                        <label>Search By</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="searchType" value="zip" checked>
+                                <span>ZIP Code</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="searchType" value="state">
+                                <span>State</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="zipCodeGroup">
+                        <label for="zipCode">ZIP Code</label>
+                        <input 
+                            type="text" 
+                            id="zipCode" 
+                            name="zipCode" 
+                            placeholder="Enter ZIP code (e.g., 92104)"
+                            pattern="[0-9]{5}(-[0-9]{4})?"
+                            maxlength="10"
+                        >
+                    </div>
+
+                    <div class="form-group" id="stateGroup" style="display: none;">
+                        <label for="state">State</label>
+                        <select id="state" name="state">
+                            <option value="">Select a state</option>
+                            <option value="UT">Utah</option>
+                        </select>
+                        <p class="form-hint">⚠️ State searches may take several minutes as they search all ZIP codes sequentially.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Listing Type</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="listingType" value="for_sale" checked>
+                                <span>For Sale</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="listingType" value="sold">
+                                <span>Recently Purchased</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pastDays">Time Period</label>
+                        <select id="pastDays" name="pastDays">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="60">Last 60 days</option>
+                            <option value="90">Last 90 days</option>
+                            <option value="180">Last 6 months</option>
+                            <option value="365">Last year</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="searchBtn">
+                        <span class="btn-text">Search Properties</span>
+                        <span class="btn-loader" style="display: none;">
+                            <span class="spinner"></span>
+                            <span class="loader-text">Searching...</span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h2 id="resultsTitle">Search Results</h2>
+                    <div class="results-count">
+                        <span id="resultsCount">0</span> properties found
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <div id="statsContainer" class="stats-container"></div>
+
+                <div id="propertiesList" class="properties-list"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by HomeHarvest</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
+
+
